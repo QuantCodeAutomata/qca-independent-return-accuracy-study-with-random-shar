@@ -1,0 +1,108 @@
+[Parallel(n_jobs=-1)]: Using backend LokyBackend with 2 concurrent workers.
+
+Post-Selection Sharpe Estimator Study — QUICK (100 reps)
+
+
+============================================================
+  Exp 1: Random layouts, independent returns — bias/RMSE
+============================================================
+Exp 1: 13500 replications across 3 layouts x 3 k x 3 n x 5 sigma
+[Parallel(n_jobs=-1)]: Done  14 tasks      | elapsed:    1.5s
+[Parallel(n_jobs=-1)]: Done 682 tasks      | elapsed:    5.5s
+[Parallel(n_jobs=-1)]: Done 2122 tasks      | elapsed:   17.6s
+[Parallel(n_jobs=-1)]: Done 3326 tasks      | elapsed:   35.8s
+[Parallel(n_jobs=-1)]: Done 3650 tasks      | elapsed:   46.3s
+[Parallel(n_jobs=-1)]: Done 4046 tasks      | elapsed:  1.0min
+[Parallel(n_jobs=-1)]: Done 4514 tasks      | elapsed:  1.4min
+[Parallel(n_jobs=-1)]: Done 8222 tasks      | elapsed:  2.1min
+[Parallel(n_jobs=-1)]: Done 8834 tasks      | elapsed:  2.5min
+[Parallel(n_jobs=-1)]: Done 12490 tasks      | elapsed:  3.2min
+[Parallel(n_jobs=-1)]: Done 13246 tasks      | elapsed:  3.7min
+[Parallel(n_jobs=-1)]: Done 13500 out of 13500 | elapsed:  3.9min finished
+[Parallel(n_jobs=-1)]: Using backend LokyBackend with 2 concurrent workers.
+[Parallel(n_jobs=-1)]: Done  44 tasks      | elapsed:    0.4s
+[Parallel(n_jobs=-1)]: Done 476 tasks      | elapsed:    3.9s
+[Parallel(n_jobs=-1)]: Done 1196 tasks      | elapsed:    9.7s
+[Parallel(n_jobs=-1)]: Done 1500 out of 1500 | elapsed:   12.6s finished
+[Parallel(n_jobs=-1)]: Using backend LokyBackend with 2 concurrent workers.
+[Parallel(n_jobs=-1)]: Done  44 tasks      | elapsed:    0.4s
+[Parallel(n_jobs=-1)]: Done 476 tasks      | elapsed:   11.2s
+[Parallel(n_jobs=-1)]: Done 1436 tasks      | elapsed:   28.2s
+[Parallel(n_jobs=-1)]: Done 2328 tasks      | elapsed:   43.7s
+[Parallel(n_jobs=-1)]: Done 4168 tasks      | elapsed:  1.2min
+[Parallel(n_jobs=-1)]: Done 5828 tasks      | elapsed:  1.8min
+[Parallel(n_jobs=-1)]: Done 6000 out of 6000 | elapsed:  1.8min finished
+[Parallel(n_jobs=-1)]: Using backend LokyBackend with 2 concurrent workers.
+[Parallel(n_jobs=-1)]: Done  44 tasks      | elapsed:    0.4s
+[Parallel(n_jobs=-1)]: Done 892 tasks      | elapsed:    7.3s
+[Parallel(n_jobs=-1)]: Done 2332 tasks      | elapsed:   21.0s
+[Parallel(n_jobs=-1)]: Done 3000 out of 3000 | elapsed:   26.1s finished
+[Parallel(n_jobs=-1)]: Using backend LokyBackend with 2 concurrent workers.
+[Parallel(n_jobs=-1)]: Done  44 tasks      | elapsed:    0.3s
+[Parallel(n_jobs=-1)]: Done 756 tasks      | elapsed:   13.3s
+[Parallel(n_jobs=-1)]: Done 2044 tasks      | elapsed:   33.1s
+[Parallel(n_jobs=-1)]: Done 3896 tasks      | elapsed:  1.0min
+[Parallel(n_jobs=-1)]: Done 5540 tasks      | elapsed:  1.6min
+[Parallel(n_jobs=-1)]: Done 8312 tasks      | elapsed:  2.2min
+[Parallel(n_jobs=-1)]: Done 11228 tasks      | elapsed:  2.9min
+[Parallel(n_jobs=-1)]: Done 12000 out of 12000 | elapsed:  3.1min finished
+Saved 121500 rows to exp1_raw.parquet
+Exp 1 complete.
+  Elapsed: 238.4s
+
+============================================================
+  Exp 2: Fixed layouts, independent returns — bias/RMSE
+============================================================
+Exp 2: 1500 replications
+Saved 13500 rows
+Exp 2 complete.
+  Elapsed: 13.8s
+
+============================================================
+  Exp 3: Random layouts, independent returns — ranking
+============================================================
+Exp 3: 6000 total replications
+Saved 6000 rows (expected 6000)
+Overall rank correlations:
+   estimator_name  kendall_tau  spearman_rho
+      James_Stein     0.606657      0.800857
+  Empirical_Bayes     0.586143      0.782771
+            GMLEB     0.508584      0.677495
+     Expected_Max     0.496788      0.675499
+             SURE     0.477264      0.662994
+Polyhedral_Median     0.220742      0.314980
+           Biased     0.175421      0.251805
+   Polyhedral_MLE     0.168629      0.246489
+       Grand_Mean     0.021717      0.032410
+Exp 3 complete.
+  Elapsed: 111.8s
+
+============================================================
+  Exp 4: Random layouts, correlated returns — bias/RMSE
+============================================================
+Exp 4: 3000 replications
+Exp 4 complete.
+  Elapsed: 27.1s
+
+============================================================
+  Exp 5: Random layouts, correlated returns — ranking
+============================================================
+Exp 5: 12000 total replications
+Saved 12000 rows
+Overall correlated rank correlations:
+   estimator_name  kendall_tau  spearman_rho
+  Empirical_Bayes     0.339339      0.481602
+      James_Stein     0.333605      0.473859
+             SURE     0.328967      0.471585
+     Expected_Max     0.326742      0.463647
+            GMLEB     0.313038      0.443459
+           Biased     0.217242      0.313900
+Polyhedral_Median     0.186942      0.268563
+   Polyhedral_MLE     0.176055      0.257520
+       Grand_Mean     0.007782      0.011752
+Exp 5 complete.
+  Elapsed: 189.0s
+
+All experiments complete in 581.3s total.
+Results saved to: /workspace/project/results
+RESULTS.md written to /workspace/project/results
